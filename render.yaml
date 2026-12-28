@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: discord-bot-builder
+    runtime: static
+    buildCommand: corepack enable && pnpm install --no-frozen-lockfile && BASE_PATH=/ pnpm --filter @workspace/mockup-sandbox run build
+    staticPublishPath: artifacts/mockup-sandbox/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
